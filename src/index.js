@@ -8,6 +8,8 @@ const { handlePayment } = require('./payment-handler');
 const { event: bizEvent } = require('./lib/logger');
 const { formatRejection } = require('./lib/process-handlers');
 
+// Boot order matters: start background loops before opening the HTTP
+// listener so readiness checks don't go green while workers are still cold.
 startJobs();
 
 const stopWatcher = startWatcher(handlePayment);
